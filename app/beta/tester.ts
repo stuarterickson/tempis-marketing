@@ -1,16 +1,17 @@
 'use client';
 
 /**
- * The beta tester's first name and phone, kept in this browser only so the
- * steps pages can greet them ("You're in, Linda.") after a refresh or a return
- * visit. Never put in a URL. Storage can be unavailable (private modes), so
- * every read and write is guarded.
+ * The beta tester's first name, phone and install token, kept in this browser only so the steps pages can greet
+ * them ("You're in, Linda.") after a refresh or a return visit, and so I've installed it can mark their roster row.
+ * Never put in a URL. Storage can be unavailable (private modes), so every read and write is guarded.
  */
 const KEY = 'backbeat-beta-tester';
 
 export interface Tester {
   firstName: string;
   phone: 'iphone' | 'android';
+  /** From Backbeat's roster: what I've installed it sends to mark this sign-up installed. */
+  installToken?: string;
 }
 
 export function saveTester(t: Tester): void {
@@ -27,15 +28,19 @@ export function readTester(): Tester | null {
     if (!raw) return null;
     const t = JSON.parse(raw) as Partial<Tester>;
     if (typeof t.firstName !== 'string') return null;
-    return { firstName: t.firstName.slice(0, 40), phone: t.phone === 'android' ? 'android' : 'iphone' };
+    return {
+      firstName: t.firstName.slice(0, 40),
+      phone: t.phone === 'android' ? 'android' : 'iphone',
+      installToken: typeof t.installToken === 'string' && /^[0-9a-f-]{36}$/.test(t.installToken) ? t.installToken : undefined,
+    };
   } catch {
     return null;
   }
 }
 
 /**
- * Which link first brought this person (?src=…&ref=…). Kept with the sign-up so
- * we can tell the WhatsApp post from an email or a friend's forward.
+ * Which link brought this person (?src=…&ref=…), read from the page's address. The server prefers the first-visit
+ * cookie (middleware.ts); this only stands in when the browser blocked the cookie.
  */
 export function sourceFromUrl(): { src: string; ref: string } {
   try {

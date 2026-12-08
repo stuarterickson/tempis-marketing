@@ -13,9 +13,10 @@ const STEPS_LINE: Record<Phone, string> = {
 
 /**
  * "How to join": name, email and phone, then straight to the steps. Nobody
- * waits on a person. The sign-up is recorded in the background; if that fails,
- * they still get their steps (and we log it), because a lost sign-up record
- * costs us less than a lost tester.
+ * waits on a person. The sign-up goes on Backbeat's tester roster and their
+ * steps go to their inbox in the same request; if that fails, they still get
+ * their steps (and we log it), because a lost sign-up record costs us less
+ * than a lost tester.
  */
 export default function JoinForm() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function JoinForm() {
     if (/android|iphone|ipad|ipod/i.test(navigator.userAgent)) setGuessed(true);
   }, []);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
@@ -36,18 +37,24 @@ export default function JoinForm() {
     const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     setBusy(true);
-    saveTester({ firstName: name.split(/\s+/)[0] ?? '', phone });
+    const firstName = name.split(/\s+/)[0] ?? '';
+    saveTester({ firstName, phone });
 
+    // One request: the roster row (with where they came from) and the "Your Backbeat Golf beta steps" email.
+    // At most a few seconds; if it fails they still get their steps.
     const { src, ref } = sourceFromUrl();
     const body = JSON.stringify({ kind: 'beta', name, email, phone, src, ref, website: String(data.get('website') ?? '') });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
-      const sent = navigator.sendBeacon?.('/api/signup', new Blob([body], { type: 'application/json' }));
-      if (!sent) {
-        void fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true })
-          .catch((err) => console.error('[beta] sign-up record failed', err));
-      }
+      const res = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: controller.signal });
+      const json = (await res.json().catch(() => null)) as { installToken?: string } | null;
+      if (res.ok && json?.installToken) saveTester({ firstName, phone, installToken: json.installToken });
+      else console.error('[beta] sign-up record failed', res.status);
     } catch (err) {
       console.error('[beta] sign-up record failed', err);
+    } finally {
+      clearTimeout(timer);
     }
     router.push(`/beta/${phone}`);
   }

@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { readTester } from './tester';
-import { SITE } from '../site';
+import { BROWSER_NOTE, STUCK, type Rich } from './content';
 
 /** "You're in, Linda." — the name comes from this browser; without it, "You're in." */
 export function Greeting({ lead }: { lead: string }) {
@@ -40,26 +40,61 @@ export function StepLink({ href, label }: { href: string; label: string }) {
   return <a className="btn btn-secondary w-full text-center" href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
 }
 
+/** Client-side copy of Rich.tsx's RichText (this file is a client module). */
+function Words({ rich }: { rich: Rich }) {
+  return (
+    <>
+      {rich.map((piece, i) => {
+        if (typeof piece === 'string') return <span key={i}>{piece}</span>;
+        if ('b' in piece) return <strong key={i} className="text-ink">{piece.b}</strong>;
+        return <a key={i} className="link" href={piece.link.href}>{piece.link.text}</a>;
+      })}
+    </>
+  );
+}
+
 export function BrowserNote() {
   return (
     <p className="rounded-[12px] bg-well px-4 py-3">
-      <strong>Teeing off in the next few minutes?</strong> Use Backbeat in your phone’s browser now at{' '}
-      <a className="link" href={SITE.playWebUrl}>app.backbeatgolf.com</a>, and switch to the app later. Your rounds come with you.
+      <Words rich={BROWSER_NOTE} />
     </p>
   );
 }
 
+/**
+ * I've installed it: marks this tester's roster row installed (with the time) and sends the "You're set" email, then
+ * opens /beta/done. Nobody waits on it: if the record can't be made, they still go on (and we log it).
+ */
 export function Finish() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+
+  async function onInstalled() {
+    setBusy(true);
+    const token = readTester()?.installToken;
+    if (token) {
+      try {
+        const res = await fetch('/api/beta/installed', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ installToken: token }),
+        });
+        if (!res.ok) console.error('[beta] could not mark the install', res.status);
+      } catch (err) {
+        console.error('[beta] could not mark the install', err);
+      }
+    }
+    router.push('/beta/done');
+  }
+
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/beta/done" className="btn btn-primary w-full">I’ve installed it</Link>
+        <button type="button" className="btn btn-primary w-full" onClick={onInstalled} disabled={busy}>I’ve installed it</button>
         <p className="mt-2 text-base text-ink-soft">Tapping this tells us you’re set, so we don’t chase you.</p>
       </div>
       <p className="text-ink-soft">
-        <strong className="text-ink">Stuck on a step?</strong> Email{' '}
-        <a className="link" href={`mailto:${SITE.supportEmail}?subject=Stuck%20on%20a%20beta%20step`}>{SITE.supportEmail}</a>{' '}
-        with the step number. A person will sort it out with you.
+        <Words rich={STUCK} />
       </p>
     </div>
   );
