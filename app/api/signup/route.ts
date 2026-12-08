@@ -33,7 +33,7 @@ function escapeHtml(s: string): string {
 }
 
 const FIELDS: Record<'beta' | 'studio', string[]> = {
-  beta: ['name', 'email', 'phone', 'club', 'rounds', 'mobile'],
+  beta: ['name', 'email', 'phone', 'src', 'ref', 'club', 'rounds'],
   studio: ['name', 'email', 'club', 'course', 'role', 'members'],
 };
 
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'We couldn’t send that just now. Please email us instead.' }, { status: 503 });
   }
 
-  const subject = kind === 'beta' ? `Beta application: ${values.name}` : `Backbeat for Clubs list: ${values.club || values.name}`;
+  const subject = kind === 'beta' ? `Beta sign-up: ${values.name} (${values.phone || 'phone?'}, ${values.src || 'website'})` : `Backbeat for Clubs list: ${values.club || values.name}`;
   const rows = Object.entries(values)
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#4F4D49">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v || '—')}</td></tr>`)
     .join('');

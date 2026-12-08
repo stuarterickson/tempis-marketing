@@ -33,7 +33,7 @@ const FAQ = [
   },
   {
     q: 'iPhone or Android?',
-    a: 'Both. During the beta, iPhone testers install through Apple’s TestFlight app and Android testers through a Google Play test link. Every invitation comes with step-by-step instructions.',
+    a: 'Both. During the beta, iPhone testers install through Apple’s TestFlight app and Android testers through a Google Play test link. The beta page walks you through it, step by step.',
   },
   {
     q: 'Does everyone in my group need the app?',
@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     q: 'When can I get it?',
-    a: 'The beta is open to invited golfers now. The public release follows in early 2027. Apply for the beta and we’ll tell you when there’s a spot.',
+    a: 'The beta is open now: join on the beta page and install it in about 5 minutes. The public release follows in early 2027.',
   },
 ];
 

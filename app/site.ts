@@ -7,10 +7,21 @@ export const SITE = {
   url: 'https://backbeatgolf.com',
   playWebUrl: 'https://app.backbeatgolf.com',
   privacyUrl: 'https://app.backbeatgolf.com/privacy',
-  // Temporary, per the CEO (2026-11-13): his own inbox until the business
-  // addresses exist. Switch to support@backbeatgolf.com once it's set up.
-  supportEmail: 'stuarterickson@yahoo.com',
+  // The one contact address everywhere (CEO, 2026-12-08). Google Workspace alias.
+  supportEmail: 'support@backbeatgolf.com',
   tagline: 'The scorecard, handled.',
+} as const;
+
+/**
+ * The beta's install links. An empty value shows its step as "Coming soon".
+ * iPhone: the Public Beta group in TestFlight (set up 2026-12-08).
+ */
+export const BETA = {
+  testFlightAppUrl: 'https://apps.apple.com/app/testflight/id899247664',
+  testFlightPublicUrl: 'https://testflight.apple.com/join/XjTX3etP',
+  androidTesterGroupUrl: '',
+  androidOptInUrl: '',
+  googlePlayUrl: '',
 } as const;
 
 /** The side games Backbeat settles today (packages/utils/src/casualGames in the app repo). */
