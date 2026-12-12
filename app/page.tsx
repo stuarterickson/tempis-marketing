@@ -146,7 +146,7 @@ export default function Home() {
           <h2 id="how-heading" className="text-[2.25rem] leading-[1.1] md:col-span-4 md:text-[3rem]">How it works</h2>
           <ol className="space-y-10 md:col-span-7 md:col-start-6">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[3.5rem_1fr] gap-4">
+              <li key={s.title} className="grid grid-cols-[2rem_1fr] gap-3 md:grid-cols-[3.5rem_1fr] md:gap-4">
                 <span className="display figures text-[2.75rem] leading-none text-ink">{i + 1}</span>
                 <div>
                   <h3 className="font-sans text-[1.375rem] font-semibold tracking-normal">{s.title}</h3>

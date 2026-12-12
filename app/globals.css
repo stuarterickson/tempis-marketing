@@ -54,6 +54,10 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Nothing may widen the page: a sideways-scrolling page on a phone never settles back (beta tester, 2026-12-12).
+   clip, not hidden, so the sticky header keeps working. */
+html, body { overflow-x: clip; }
+
 body {
   font-family: var(--font-sans);
   font-size: 1.125rem; /* 18px: our golfers read this on a phone in the sun */
@@ -73,12 +77,15 @@ body {
    pauses while the header is off screen. */
 .lockup-live {
   display: block;
-  height: 26px;
+  /* Sized by width so it can give way on the narrowest phones (or with larger text) instead
+     of pushing the Join button off the screen: 165px wide = 26px tall. */
+  width: 165px;
+  max-width: 100%;
   aspect-ratio: 329.36 / 52;
 }
 .lockup-live svg { display: block; width: 100%; height: 100%; }
 @media (min-width: 768px) {
-  .lockup-live { height: 32.5px; }
+  .lockup-live { width: 206px; }
 }
 .lockup-live[data-paused] .c3l-flag,
 .lockup-live[data-paused] .c3l-run,
@@ -185,3 +192,11 @@ body {
   color: var(--color-ink);
 }
 .choice input:focus-visible + span { outline: 3px solid var(--color-flag); outline-offset: 2px; }
+
+/* ---------- Header nav: where you are ---------- */
+.nav-link { color: var(--color-ink-soft); text-underline-offset: 0.45em; text-decoration-thickness: 2px; }
+.nav-link:hover { color: var(--color-ink); }
+.nav-link[aria-current] { color: var(--color-ink); font-weight: 600; text-decoration-line: underline; text-decoration-color: var(--color-fairway); }
+/* The phone row scrolls sideways: fade its edge so a cut-off item reads as "more this way". */
+.nav-scroller { scrollbar-width: none; mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent); }
+.nav-scroller::-webkit-scrollbar { display: none; }

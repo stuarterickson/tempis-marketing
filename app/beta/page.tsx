@@ -47,7 +47,10 @@ export default function BetaPage() {
           Backbeat Golf keeps the card for your group, catches score mistakes on the spot and settles the bets.
           Join the beta and play with it before anyone else.
         </p>
-        <a href="#join" className="btn btn-primary mt-6 w-full md:hidden">Join the beta, about 5 minutes</a>
+        <div className="mt-6 md:hidden">
+          <a href="#join" className="btn btn-primary w-full">Join the beta</a>
+          <p className="mt-2 text-base text-ink-soft">About 5 minutes, start to finish.</p>
+        </div>
 
         <h2 className="mt-10 text-[1.75rem] font-bold">Which one is you?</h2>
         <div className="mt-4 grid gap-4">
