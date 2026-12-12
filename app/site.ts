@@ -15,13 +15,14 @@ export const SITE = {
 /**
  * The beta's install links. An empty value shows its step as "Coming soon".
  * iPhone: the Public Beta group in TestFlight (set up 2026-12-08).
+ * Android: the closed test "Closed testing - Alpha" and its Google Group (set up 2026-12-12).
  */
 export const BETA = {
   testFlightAppUrl: 'https://apps.apple.com/app/testflight/id899247664',
   testFlightPublicUrl: 'https://testflight.apple.com/join/XjTX3etP',
-  androidTesterGroupUrl: '',
-  androidOptInUrl: '',
-  googlePlayUrl: '',
+  androidTesterGroupUrl: 'https://groups.google.com/g/backbeat-golf-beta-testers',
+  androidOptInUrl: 'https://play.google.com/apps/testing/com.tempislabs.play',
+  googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.tempislabs.play',
 } as const;
 
 /** The side games Backbeat settles today (packages/utils/src/casualGames in the app repo). */
