@@ -9,6 +9,7 @@ const NAV = [
   { href: '/#goals', label: 'Stats' },
   { href: '/clubs', label: 'For clubs' },
   { href: '/support', label: 'Help' },
+  { href: '/about', label: 'About' },
 ];
 
 export default function SiteHeader() {

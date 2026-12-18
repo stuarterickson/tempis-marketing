@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
     return [
       { source: '/play', destination: '/', permanent: true },
       { source: '/studio', destination: '/clubs', permanent: true },
-      { source: '/about', destination: '/', permanent: true },
       { source: '/login', destination: 'https://app.backbeatgolf.com/login', permanent: false },
       { source: '/privacy', destination: 'https://app.backbeatgolf.com/privacy', permanent: false },
       { source: '/terms', destination: '/support', permanent: false },

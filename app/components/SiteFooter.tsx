@@ -17,6 +17,7 @@ export default function SiteFooter() {
           <ul className="mt-3 space-y-2 text-base text-ink-soft">
             <li><Link href="/beta" className="hover:text-ink hover:underline">Join the beta</Link></li>
             <li><Link href="/#how-it-works" className="hover:text-ink hover:underline">How it works</Link></li>
+            <li><Link href="/about" className="hover:text-ink hover:underline">About</Link></li>
             <li><a href={SITE.playWebUrl} className="hover:text-ink hover:underline">Sign in on the web</a></li>
             <li><Link href="/clubs" className="hover:text-ink hover:underline">Backbeat for Clubs</Link></li>
           </ul>
