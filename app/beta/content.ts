@@ -112,6 +112,11 @@ export const STEPS: Record<Phone, StepContent[]> = {
           kind: 'p',
           rich: ['Google Play’s tester page opens. Tap ', { b: 'Become a tester' }, ', then come back here. Being on the list isn’t quite enough: Google asks each tester to agree once.'],
         },
+        {
+          kind: 'p',
+          soft: true,
+          rich: ['No ', { b: 'Become a tester' }, ' button, or a message that you can’t join? Google can take a few minutes to see that you joined our list in step 2. Wait 5 minutes, then tap the button above again.'],
+        },
       ],
     },
     {
