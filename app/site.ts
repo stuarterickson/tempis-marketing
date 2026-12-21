@@ -23,6 +23,8 @@ export const BETA = {
   androidTesterGroupUrl: 'https://groups.google.com/g/backbeat-golf-beta-testers',
   androidOptInUrl: 'https://play.google.com/apps/testing/com.tempislabs.play',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.tempislabs.play',
+  /** Step 1 on Android: opens the Play Store app on the phone (on a computer, Google Play in the browser). */
+  playStoreHomeUrl: 'https://play.google.com/store/apps',
 } as const;
 
 /** The side games Backbeat settles today (packages/utils/src/casualGames in the app repo). */

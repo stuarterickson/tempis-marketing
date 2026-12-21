@@ -87,7 +87,16 @@ export const STEPS: Record<Phone, StepContent[]> = {
       n: 1,
       title: 'Check your Google account',
       blocks: [
-        { kind: 'p', rich: ['Open the ', { b: 'Play Store' }, ' and tap your picture at the top right. The email under your name is the one to use for the next three steps.'] },
+        { kind: 'button', href: BETA.playStoreHomeUrl, label: 'Open the Play Store' },
+        {
+          kind: 'p',
+          rich: ['Tap your picture or initial at the top right. The email under your name is the one to use for the next three steps. Then come back here.'],
+        },
+        {
+          kind: 'p',
+          soft: true,
+          rich: ['Button didn’t open it? Find ', { b: 'Play Store' }, ' on your home screen or in your apps, and open it yourself. Its icon is a coloured triangle.'],
+        },
         {
           kind: 'p',
           soft: true,
